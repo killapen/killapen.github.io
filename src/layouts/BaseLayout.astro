@@ -9,14 +9,15 @@ interface Props {
   image?: string;
 }
 
-const siteName = "Stephen";
-const siteDescription = "Stephen's personal portfolio — projects, about, and contact.";
-
-const { title, description = siteDescription, image = "/og-image.png" } = Astro.props;
+const {
+  title,
+  description = "Stephen Cator is a Virtual Assistant and Digital Creative helping businesses stay organized with admin support, social media, customer service, and research.",
+  image = "/og-image.png",
+} = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const imageURL = new URL(image, Astro.site ?? Astro.url);
-const fullTitle = `${title} | ${siteName}`;
+const pageTitle = `${title} | Stephen Cator`;
 ---
 
 <!doctype html>
@@ -24,32 +25,32 @@ const fullTitle = `${title} | ${siteName}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:type" content="website" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Inter:wght@400..700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-bg text-text font-body antialiased">
+  <body class="bg-page-gradient min-h-screen flex flex-col font-body text-muted">
     <Header />
-    <main id="main">
+    <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />

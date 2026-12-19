@@ -1,32 +1,29 @@
 ---
 const year = new Date().getFullYear();
 
-const socials = [
-  { href: "https://github.com/stephen", label: "GitHub" },
-  { href: "https://www.linkedin.com/in/stephen", label: "LinkedIn" },
-  { href: "mailto:stephen@example.com", label: "Email" },
+const links = [
+  { href: "mailto:hello@stephencator.com", label: "Email", external: false },
+  { href: "https://www.linkedin.com/in/stephencator", label: "LinkedIn", external: true },
+  { href: "https://github.com/stephencator", label: "GitHub", external: true },
 ];
 ---
 
-<footer class="border-t border-muted/20 bg-surface">
-  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-muted md:flex-row">
-    <p>&copy; {year} Stephen. All rights reserved.</p>
+<footer class="border-t border-border">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted md:flex-row">
+    <p>&copy; {year} Stephen Cator. All rights reserved.</p>
     <ul class="flex items-center gap-6">
-      {socials.map((link) => {
-        const external = link.href.startsWith("http");
-        return (
-          <li>
-            <a
-              class="transition-colors hover:text-text"
-              href={link.href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-            >
-              {link.label}
-            </a>
-          </li>
-        );
-      })}
+      {links.map((link) => (
+        <li>
+          <a
+            class="transition-colors hover:text-primary"
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
 </footer>
