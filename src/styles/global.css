@@ -1,1 +1,53 @@
 @import "tailwindcss";
+
+/*
+ * Color tokens -> Tailwind utilities:
+ *   bg-bg, text-bg, border-bg, etc. (same pattern for each color name)
+ *   e.g. --color-primary => bg-primary / text-primary / border-primary
+ */
+@theme {
+  --color-bg: #fafaf9;
+  --color-surface: #ffffff;
+  --color-text: #1c1917;
+  --color-muted: #57534e;
+  --color-primary: #2563eb;
+  --color-accent: #0ea5e9;
+
+  /*
+   * Font tokens -> Tailwind utilities:
+   *   font-heading, font-body
+   */
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Class-based dark mode: add/remove the .dark class on <html> to toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Dark mode color overrides (same token names -> same utilities). */
+.dark {
+  --color-bg: #0c0a09;
+  --color-surface: #1c1917;
+  --color-text: #fafaf9;
+  --color-muted: #a8a29e;
+  --color-primary: #60a5fa;
+  --color-accent: #38bdf8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+
+  /* Visible keyboard focus outline using the primary token. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
