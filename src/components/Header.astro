@@ -15,7 +15,7 @@ const navLinks = [
   >
     Skip to content
   </a>
-  <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+  <div class="container-wide flex min-h-[var(--header-h)] items-center justify-between py-3">
     <a href="/" class="text-sm font-bold uppercase tracking-widest text-primary">
       Stephen Cator
     </a>
@@ -33,8 +33,12 @@ const navLinks = [
       </svg>
     </button>
 
-    <nav id="site-nav" class="hidden absolute left-0 top-full w-full border-b border-border bg-bg px-6 py-4 md:static md:block md:w-auto md:border-0 md:bg-transparent md:p-0" aria-label="Primary">
-      <ul class="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+    <nav
+      id="site-nav"
+      class="absolute left-0 top-full hidden w-full border-b border-border bg-bg md:static md:block md:w-auto md:border-0 md:bg-transparent"
+      aria-label="Primary"
+    >
+      <ul class="container-wide flex flex-col gap-4 py-4 md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:p-0">
         {navLinks.map((link) => (
           <li>
             <a class="text-sm text-muted transition-colors hover:text-primary" href={link.href}>
