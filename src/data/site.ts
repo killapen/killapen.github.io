@@ -54,7 +54,7 @@ export const contact: Contact = {
   instagramHandle: "@_phenthodeography",
   instagramUrl: "https://instagram.com/_phenthodeography",
   facebookName: "Stephen Cator",
-  facebookUrl: "",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61597794233406",
   location: "Dasmariñas City, Philippines",
 };
 
