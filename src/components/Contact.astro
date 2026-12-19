@@ -5,12 +5,12 @@ import ContactForm from "./ContactForm";
 const emailHref = `mailto:${contact.email}`;
 ---
 
-<section id="contact" class="scroll-mt-20 border-t border-border">
+<section id="contact" class="scroll-mt-20 border-t border-border" aria-labelledby="contact-heading">
   <div class="container-wide py-16 md:py-24">
     <div class="grid items-stretch gap-12 lg:grid-cols-2 lg:gap-[clamp(3rem,6vw,6rem)]">
       <div class="lg:col-start-1 lg:row-start-1" data-reveal>
         <p class="text-sm font-bold uppercase tracking-widest text-primary">Let's work together</p>
-        <h2 class="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight text-text md:text-4xl">
+        <h2 id="contact-heading" class="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight text-text md:text-4xl">
           Have a task in mind?
         </h2>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
@@ -41,6 +41,7 @@ const emailHref = `mailto:${contact.email}`;
               rel="noopener noreferrer"
             >
               {contact.whatsappDisplay}
+              <span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
@@ -52,6 +53,7 @@ const emailHref = `mailto:${contact.email}`;
               rel="noopener noreferrer"
             >
               {contact.instagramHandle}
+              <span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           {contact.facebookUrl && (
@@ -63,8 +65,9 @@ const emailHref = `mailto:${contact.email}`;
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {contact.facebookName}
-              </a>
+                  {contact.facebookName}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
             </li>
           )}
           <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">

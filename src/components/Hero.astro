@@ -4,7 +4,7 @@ import BackgroundShapes from "./BackgroundShapes.astro";
 const chips = ["Social Media", "Admin Support", "Customer Service", "Creative Work"];
 ---
 
-<section class="relative flex min-h-[calc(100svh-var(--header-h))] items-center overflow-hidden">
+<section class="relative flex min-h-[calc(100svh-var(--header-h))] items-center overflow-hidden" aria-labelledby="hero-heading">
   <BackgroundShapes />
   <div class="container-wide relative py-12 md:py-16 lg:py-20">
     <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-[clamp(2rem,4vw,5rem)]">
@@ -16,7 +16,7 @@ const chips = ["Social Media", "Admin Support", "Customer Service", "Creative Wo
           Virtual Assistant &middot; Digital Support
         </p>
 
-        <h1 class="mt-8 max-w-[12ch] font-heading font-bold tracking-tight text-text [font-size:clamp(3rem,7vw,6.5rem)] [line-height:1.02]">
+        <h1 id="hero-heading" class="mt-8 max-w-[12ch] font-heading font-bold tracking-tight text-text [font-size:clamp(3rem,7vw,6.5rem)] [line-height:1.02]">
           <span class="anim-fade-up block" style="--delay: 100ms;">Reliable support.</span>
           <em class="anim-fade-up block italic text-primary" style="--delay: 250ms;">Creative solutions.</em>
         </h1>
