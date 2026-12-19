@@ -8,7 +8,7 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur">
+<header id="site-header" class="sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur transition-[background-color,box-shadow]">
   <a
     href="#main"
     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-surface"
@@ -41,8 +41,9 @@ const navLinks = [
       <ul class="container-wide flex flex-col gap-4 py-4 md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:p-0">
         {navLinks.map((link) => (
           <li>
-            <a class="text-sm text-muted transition-colors hover:text-primary" href={link.href}>
+            <a class="group relative inline-flex flex-col text-sm text-muted transition-colors hover:text-primary" href={link.href}>
               {link.label}
+              <span class="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100"></span>
             </a>
           </li>
         ))}
@@ -72,5 +73,13 @@ const navLinks = [
         }
       });
     });
+  }
+
+  const siteHeader = document.getElementById("site-header");
+
+  if (siteHeader) {
+    const updateHeader = () => siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
   }
 </script>
