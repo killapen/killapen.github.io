@@ -32,7 +32,19 @@
   --header-h: 4rem;
 }
 
-/* Page background gradient utility: use class "bg-page-gradient" on a container. */
+.theme-dark {
+  --color-bg: #050505;
+  --color-surface: #191919;
+  --color-text: #FFFFFF;
+  --color-muted: #C4C4C4;
+  --color-accent: #131D32;
+  --color-chip: #131D32;
+  --color-border: #2D2D2D;
+  --color-focus: #548CFF;
+  background-color: var(--color-bg);
+  color: var(--color-muted);
+}
+
 .bg-page-gradient {
   background-color: var(--color-bg);
   background-image: radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 55%);
