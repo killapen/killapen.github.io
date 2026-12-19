@@ -4,7 +4,7 @@ import { approach, education, experience } from "../data/site";
 
 <section id="experience" class="scroll-mt-20 border-t border-border" aria-labelledby="experience-heading">
   <div class="container-wide py-16 md:py-24">
-    <p class="text-sm font-bold uppercase tracking-widest text-primary" data-reveal>Professional background</p>
+    <p class="text-sm font-bold uppercase tracking-widest text-text" data-reveal><span aria-hidden="true" class="mr-3 inline-block h-0.5 w-6 bg-primary align-middle"></span>Professional background</p>
     <h2 id="experience-heading" class="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight text-text md:text-4xl" data-reveal style="--reveal-delay: 80ms;">
       Experience that supports real work.
     </h2>
@@ -15,7 +15,7 @@ import { approach, education, experience } from "../data/site";
         data-reveal
       >
         <h3 class="font-heading text-2xl font-semibold text-text">{experience.role}</h3>
-        <p class="mt-2 text-sm font-semibold uppercase tracking-widest text-primary">{experience.dates}</p>
+        <p class="mt-2 text-sm font-semibold uppercase tracking-widest text-text">{experience.dates}</p>
         <p class="mt-4 leading-relaxed text-muted">{experience.summary}</p>
         <ul class="mt-6 space-y-3 leading-relaxed text-muted">
           {experience.bullets.map((bullet) => (

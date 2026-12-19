@@ -21,7 +21,7 @@ export default function ContactForm({ email }: ContactFormProps) {
         <p className="mt-6 text-sm leading-relaxed text-muted">
           The contact form is not configured yet. You can email me directly at{" "}
           <a
-            className="text-primary underline underline-offset-4 transition-colors hover:text-text focus-visible:text-text"
+            className="text-text underline underline-offset-4 transition-colors hover:text-text focus-visible:text-text"
             href={`mailto:${email}`}
           >
             {email}
@@ -74,7 +74,7 @@ export default function ContactForm({ email }: ContactFormProps) {
   }
 
   const inputClass =
-    "mt-1 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-muted focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "mt-1 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-muted focus:border-text";
 
   return (
     <div className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 shadow-sm xl:p-8">
@@ -103,7 +103,7 @@ export default function ContactForm({ email }: ContactFormProps) {
                 aria-describedby={errorFor("name") ? "name-error" : undefined}
               />
               {errorFor("name") && (
-                <p className="mt-2 text-sm text-primary" id="name-error">
+                <p className="mt-2 text-sm text-text" id="name-error">
                   {errorFor("name")}
                 </p>
               )}
@@ -124,7 +124,7 @@ export default function ContactForm({ email }: ContactFormProps) {
                 aria-describedby={errorFor("email") ? "email-error" : undefined}
               />
               {errorFor("email") && (
-                <p className="mt-2 text-sm text-primary" id="email-error">
+                <p className="mt-2 text-sm text-text" id="email-error">
                   {errorFor("email")}
                 </p>
               )}
@@ -144,7 +144,7 @@ export default function ContactForm({ email }: ContactFormProps) {
                 aria-describedby={errorFor("message") ? "message-error" : undefined}
               />
               {errorFor("message") && (
-                <p className="mt-2 text-sm text-primary" id="message-error">
+                <p className="mt-2 text-sm text-text" id="message-error">
                   {errorFor("message")}
                 </p>
               )}
@@ -160,7 +160,7 @@ export default function ContactForm({ email }: ContactFormProps) {
             <p className="mt-3 text-sm leading-relaxed text-text" role="status" aria-live="polite">
               Something went wrong. Please try again or email me directly at{" "}
               <a
-                className="text-primary underline underline-offset-4 transition-colors hover:text-text focus-visible:text-text"
+                className="text-text underline underline-offset-4 transition-colors hover:text-text focus-visible:text-text"
                 href={`mailto:${email}`}
               >
                 {email}
@@ -170,7 +170,7 @@ export default function ContactForm({ email }: ContactFormProps) {
           )}
 
           <button
-            className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-surface shadow-sm transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-sm"
+            className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-bold text-on-primary shadow-sm transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-sm"
             type="submit"
             disabled={status === "submitting"}
           >

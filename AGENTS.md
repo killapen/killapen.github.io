@@ -24,3 +24,20 @@ Consult these guides before working on related tasks:
 Motion: animate only transform and opacity, always honor prefers-reduced-motion, no animation libraries without asking.
 
 Contact form: endpoint comes from PUBLIC_FORMSPREE_ENDPOINT, no form library, keep the honeypot.
+
+## Design palette
+
+60% paper white, 30% ink black, 10% cornflower blue; blue is never used for small text; text on blue is ink.
+
+Tokens:
+
+- `--color-bg: #FFFFFF`
+- `--color-surface: #FFFFFF`
+- `--color-text: #050505`
+- `--color-muted: #4B4B4B`
+- `--color-primary: #548CFF`
+- `--color-on-primary: #050505`
+- `--color-accent: #E5EEFF`
+- `--color-chip: #E5EEFF`
+- `--color-border: #E1E1E1`
+- `--color-focus: #050505`

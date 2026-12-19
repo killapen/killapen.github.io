@@ -8,22 +8,22 @@ const navLinks = [
 ];
 ---
 
-<header id="site-header" class="sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur transition-[background-color,box-shadow]">
+<header id="site-header" class="sticky top-0 z-50 border-b border-border bg-bg backdrop-blur-sm transition-[background-color,box-shadow]">
   <a
     href="#main"
-    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-surface"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary"
   >
     Skip to content
   </a>
   <div class="container-wide flex min-h-[var(--header-h)] items-center justify-between py-3">
-    <a href="/" class="text-sm font-bold uppercase tracking-widest text-primary">
+    <a href="/" class="text-sm font-bold uppercase tracking-widest text-text">
       Stephen Cator
     </a>
 
     <button
       id="menu-toggle"
       type="button"
-      class="inline-flex items-center justify-center rounded-md p-2 text-primary md:hidden"
+      class="inline-flex items-center justify-center rounded-md p-2 text-text md:hidden"
       aria-expanded="false"
       aria-controls="site-nav"
       aria-label="Open menu"
@@ -41,7 +41,7 @@ const navLinks = [
       <ul class="container-wide flex flex-col gap-4 py-4 md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:p-0">
         {navLinks.map((link) => (
           <li>
-            <a class="group relative inline-flex flex-col text-sm text-muted transition-colors hover:text-primary" href={link.href}>
+            <a class="group relative inline-flex flex-col text-sm text-muted transition-colors hover:text-text" href={link.href}>
               {link.label}
               <span class="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100"></span>
             </a>

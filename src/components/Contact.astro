@@ -9,7 +9,7 @@ const emailHref = `mailto:${contact.email}`;
   <div class="container-wide py-16 md:py-24">
     <div class="grid items-stretch gap-12 lg:grid-cols-2 lg:gap-[clamp(3rem,6vw,6rem)]">
       <div class="lg:col-start-1 lg:row-start-1" data-reveal>
-        <p class="text-sm font-bold uppercase tracking-widest text-primary">Let's work together</p>
+        <p class="text-sm font-bold uppercase tracking-widest text-text"><span aria-hidden="true" class="mr-3 inline-block h-0.5 w-6 bg-primary align-middle"></span>Let's work together</p>
         <h2 id="contact-heading" class="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight text-text md:text-4xl">
           Have a task in mind?
         </h2>
@@ -27,15 +27,15 @@ const emailHref = `mailto:${contact.email}`;
         <h3 class="font-heading text-2xl font-semibold text-text">Get in touch</h3>
         <ul class="mt-6 divide-y divide-border">
           <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-            <span class="text-xs font-semibold uppercase tracking-widest text-primary">Email</span>
-            <a class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary" href={emailHref}>
+            <span class="text-xs font-semibold uppercase tracking-widest text-text">Email</span>
+            <a class="w-fit text-text transition-colors hover:text-text focus-visible:text-text" href={emailHref}>
               {contact.email}
             </a>
           </li>
           <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-            <span class="text-xs font-semibold uppercase tracking-widest text-primary">WhatsApp</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-text">WhatsApp</span>
             <a
-              class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+              class="w-fit text-text transition-colors hover:text-text focus-visible:text-text"
               href={contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -45,9 +45,9 @@ const emailHref = `mailto:${contact.email}`;
             </a>
           </li>
           <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-            <span class="text-xs font-semibold uppercase tracking-widest text-primary">Instagram</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-text">Instagram</span>
             <a
-              class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+              class="w-fit text-text transition-colors hover:text-text focus-visible:text-text"
               href={contact.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -58,9 +58,9 @@ const emailHref = `mailto:${contact.email}`;
           </li>
           {contact.facebookUrl && (
             <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-              <span class="text-xs font-semibold uppercase tracking-widest text-primary">Facebook</span>
+              <span class="text-xs font-semibold uppercase tracking-widest text-text">Facebook</span>
               <a
-                class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+                class="w-fit text-text transition-colors hover:text-text focus-visible:text-text"
                 href={contact.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -71,7 +71,7 @@ const emailHref = `mailto:${contact.email}`;
             </li>
           )}
           <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-            <span class="text-xs font-semibold uppercase tracking-widest text-primary">Location</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-text">Location</span>
             <span class="text-text">{contact.location}</span>
           </li>
         </ul>
@@ -83,7 +83,7 @@ const emailHref = `mailto:${contact.email}`;
 
       <a
         href={emailHref}
-        class="inline-flex w-fit items-center justify-center rounded-full border border-primary px-8 py-3.5 text-sm font-semibold text-primary transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-accent hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:col-start-1 lg:row-start-3 xl:px-10 xl:py-4 xl:text-base"
+        class="inline-flex w-fit items-center justify-center rounded-full border border-text px-8 py-3.5 text-sm font-bold text-text transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-primary hover:text-on-primary hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] lg:col-start-1 lg:row-start-3 xl:px-10 xl:py-4 xl:text-base"
         data-reveal
         style="--reveal-delay: 240ms;"
       >

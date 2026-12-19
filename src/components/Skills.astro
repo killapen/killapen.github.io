@@ -4,7 +4,7 @@ import { coreSkills, strengths, toolGroups } from "../data/site";
 
 <section id="skills" class="scroll-mt-20 border-t border-border" aria-labelledby="skills-heading">
   <div class="container-wide py-16 md:py-24">
-    <p class="text-sm font-bold uppercase tracking-widest text-primary" data-reveal>Capabilities &amp; software</p>
+    <p class="text-sm font-bold uppercase tracking-widest text-text" data-reveal><span aria-hidden="true" class="mr-3 inline-block h-0.5 w-6 bg-primary align-middle"></span>Capabilities &amp; software</p>
     <h2 id="skills-heading" class="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight text-text md:text-4xl" data-reveal style="--reveal-delay: 80ms;">
       Skills &amp; tools I use
     </h2>
@@ -20,7 +20,7 @@ import { coreSkills, strengths, toolGroups } from "../data/site";
         <h3 class="font-heading text-xl font-semibold text-text">Core skills</h3>
         <ul class="mt-5 flex flex-wrap gap-3" aria-label="Core skills">
           {coreSkills.map((skill) => (
-            <li class="rounded-full border border-border bg-chip px-4 py-2 text-sm text-primary">{skill}</li>
+            <li class="rounded-full border border-border bg-chip px-4 py-2 text-sm text-text">{skill}</li>
           ))}
         </ul>
       </article>
@@ -33,7 +33,7 @@ import { coreSkills, strengths, toolGroups } from "../data/site";
         <h3 class="font-heading text-xl font-semibold text-text">Professional strengths</h3>
         <ul class="mt-5 flex flex-wrap gap-3" aria-label="Professional strengths">
           {strengths.map((strength) => (
-            <li class="rounded-full border border-border bg-chip px-4 py-2 text-sm text-primary">{strength}</li>
+            <li class="rounded-full border border-border bg-chip px-4 py-2 text-sm text-text">{strength}</li>
           ))}
         </ul>
       </article>
@@ -49,7 +49,7 @@ import { coreSkills, strengths, toolGroups } from "../data/site";
           <h3 class="font-heading text-xl font-semibold text-text">{group.title}</h3>
           <ul class="mt-5 flex flex-wrap gap-3" aria-label={`${group.title} tools`}>
             {group.tools.map((tool) => (
-              <li class="rounded-full border border-border bg-chip px-4 py-2 text-sm text-primary">{tool}</li>
+              <li class="rounded-full border border-border bg-chip px-4 py-2 text-sm text-text">{tool}</li>
             ))}
           </ul>
         </article>
