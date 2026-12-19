@@ -1,5 +1,6 @@
 ---
 import { contact } from "../data/site";
+import ContactForm from "./ContactForm";
 
 const emailHref = `mailto:${contact.email}`;
 ---
@@ -16,70 +17,71 @@ const emailHref = `mailto:${contact.email}`;
           I'm ready to support your business with dedication, consistency, and a willingness to learn. Let's build
           something great together.
         </p>
+
+        <div class="mt-10 rounded-2xl border border-border bg-surface p-6 shadow-sm xl:p-8">
+          <h3 class="font-heading text-2xl font-semibold text-text">Get in touch</h3>
+          <ul class="mt-6 divide-y divide-border">
+            <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+              <span class="text-xs font-semibold uppercase tracking-widest text-primary">Email</span>
+              <a class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary" href={emailHref}>
+                {contact.email}
+              </a>
+            </li>
+            <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+              <span class="text-xs font-semibold uppercase tracking-widest text-primary">WhatsApp</span>
+              <a
+                class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+                href={contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {contact.whatsappDisplay}
+              </a>
+            </li>
+            <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+              <span class="text-xs font-semibold uppercase tracking-widest text-primary">Instagram</span>
+              <a
+                class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+                href={contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {contact.instagramHandle}
+              </a>
+            </li>
+            {contact.facebookUrl && (
+              <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+                <span class="text-xs font-semibold uppercase tracking-widest text-primary">Facebook</span>
+                <a
+                  class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+                  href={contact.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {contact.facebookName}
+                </a>
+              </li>
+            )}
+            <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+              <span class="text-xs font-semibold uppercase tracking-widest text-primary">Location</span>
+              <span class="text-text">{contact.location}</span>
+            </li>
+          </ul>
+        </div>
+
         <a
           href={emailHref}
-          class="mt-10 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-surface shadow-sm transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:px-10 xl:py-4 xl:text-base"
+          class="mt-6 inline-flex items-center justify-center rounded-full border border-primary px-8 py-3.5 text-sm font-semibold text-primary transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-accent hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:px-10 xl:py-4 xl:text-base"
         >
           Email me
         </a>
       </div>
 
-      <div
-        class="rounded-2xl border border-border bg-surface p-6 shadow-sm transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:border-primary/30 hover:shadow-md xl:p-8"
-        data-reveal
-        style="--reveal-delay: 80ms;"
-      >
-        <h3 class="font-heading text-2xl font-semibold text-text">Get in touch</h3>
-        <ul class="mt-6 divide-y divide-border">
-          <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-            <span class="text-xs font-semibold uppercase tracking-widest text-primary">Email</span>
-            <a
-              class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
-              href={emailHref}
-            >
-              {contact.email}
-            </a>
-          </li>
-          <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-            <span class="text-xs font-semibold uppercase tracking-widest text-primary">WhatsApp</span>
-            <a
-              class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
-              href={contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {contact.whatsappDisplay}
-            </a>
-          </li>
-          <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-            <span class="text-xs font-semibold uppercase tracking-widest text-primary">Instagram</span>
-            <a
-              class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
-              href={contact.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {contact.instagramHandle}
-            </a>
-          </li>
-          {contact.facebookUrl && (
-            <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-              <span class="text-xs font-semibold uppercase tracking-widest text-primary">Facebook</span>
-              <a
-                class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
-                href={contact.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {contact.facebookName}
-              </a>
-            </li>
-          )}
-          <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-            <span class="text-xs font-semibold uppercase tracking-widest text-primary">Location</span>
-            <span class="text-text">{contact.location}</span>
-          </li>
-        </ul>
+      <div data-reveal style="--reveal-delay: 80ms;">
+        <h3 class="font-heading text-2xl font-semibold text-text">Send a message</h3>
+        <div class="mt-6">
+          <ContactForm client:visible email={contact.email} />
+        </div>
       </div>
     </div>
   </div>

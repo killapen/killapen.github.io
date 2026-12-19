@@ -22,3 +22,5 @@ Consult these guides before working on related tasks:
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
 Motion: animate only transform and opacity, always honor prefers-reduced-motion, no animation libraries without asking.
+
+Contact form: endpoint comes from PUBLIC_FORMSPREE_ENDPOINT, no form library, keep the honeypot.
