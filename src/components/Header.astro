@@ -1,0 +1,72 @@
+---
+const navLinks = [
+  { href: "/#projects", label: "Projects" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-muted/20 bg-bg/95 backdrop-blur">
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-bg"
+  >
+    Skip to content
+  </a>
+  <nav class="mx-auto max-w-5xl px-4 py-4 md:flex md:items-center md:justify-between" aria-label="Primary">
+    <div class="flex items-center justify-between">
+      <a href="/" class="font-heading text-lg font-bold text-text">Stephen</a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex items-center justify-center rounded p-2 text-text md:hidden"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open menu"
+      >
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16" />
+          <path stroke-linecap="round" d="M4 12h16" />
+          <path stroke-linecap="round" d="M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <ul id="primary-nav" class="hidden flex-col gap-4 pt-4 md:flex md:flex-row md:items-center md:gap-8 md:pt-0">
+      {navLinks.map((link) => (
+        <li>
+          <a class="text-muted transition-colors hover:text-text" href={link.href}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("primary-nav");
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      toggle.setAttribute("aria-label", expanded ? "Open menu" : "Close menu");
+      nav.classList.toggle("hidden");
+      nav.classList.toggle("flex");
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth < 768) {
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Open menu");
+          nav.classList.add("hidden");
+          nav.classList.remove("flex");
+        }
+      });
+    });
+  }
+</script>

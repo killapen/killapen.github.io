@@ -1,0 +1,32 @@
+---
+const year = new Date().getFullYear();
+
+const socials = [
+  { href: "https://github.com/stephen", label: "GitHub" },
+  { href: "https://www.linkedin.com/in/stephen", label: "LinkedIn" },
+  { href: "mailto:stephen@example.com", label: "Email" },
+];
+---
+
+<footer class="border-t border-muted/20 bg-surface">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-muted md:flex-row">
+    <p>&copy; {year} Stephen. All rights reserved.</p>
+    <ul class="flex items-center gap-6">
+      {socials.map((link) => {
+        const external = link.href.startsWith("http");
+        return (
+          <li>
+            <a
+              class="transition-colors hover:text-text"
+              href={link.href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</footer>
