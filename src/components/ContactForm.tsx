@@ -16,8 +16,8 @@ export default function ContactForm({ email }: ContactFormProps) {
 
   if (!endpoint || endpoint.trim() === "") {
     return (
-      <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm xl:p-8">
-        <p className="leading-relaxed text-muted">
+      <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+        <p className="text-sm leading-relaxed text-muted">
           The contact form is not configured yet. You can email me directly at{" "}
           <a
             className="text-primary underline underline-offset-4 transition-colors hover:text-text focus-visible:text-text"
@@ -73,18 +73,18 @@ export default function ContactForm({ email }: ContactFormProps) {
   }
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-text placeholder:text-muted focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "mt-1 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text placeholder:text-muted focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm xl:p-8">
+    <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
       {status === "success" ? (
-        <p className="leading-relaxed text-text" role="status" aria-live="polite">
+        <p className="text-sm leading-relaxed text-text" role="status" aria-live="polite">
           Thanks! Your message has been sent. I'll reply as soon as I can.
         </p>
       ) : (
         <form onSubmit={handleSubmit} noValidate={false}>
           <div>
-            <label className="block text-sm font-semibold text-text" htmlFor="name">
+            <label className="mb-1 block text-sm font-semibold text-text" htmlFor="name">
               Name
             </label>
             <input
@@ -104,8 +104,8 @@ export default function ContactForm({ email }: ContactFormProps) {
             )}
           </div>
 
-          <div className="mt-5">
-            <label className="block text-sm font-semibold text-text" htmlFor="email">
+          <div className="mt-3">
+            <label className="mb-1 block text-sm font-semibold text-text" htmlFor="email">
               Email
             </label>
             <input
@@ -125,16 +125,16 @@ export default function ContactForm({ email }: ContactFormProps) {
             )}
           </div>
 
-          <div className="mt-5">
-            <label className="block text-sm font-semibold text-text" htmlFor="message">
+          <div className="mt-3">
+            <label className="mb-1 block text-sm font-semibold text-text" htmlFor="message">
               Message
             </label>
             <textarea
-              className={inputClass}
+              className={`${inputClass} min-h-[5rem] max-h-[10rem] resize-y`}
               id="message"
               name="message"
               required
-              rows={5}
+              rows={3}
               aria-invalid={Boolean(errorFor("message"))}
               aria-describedby={errorFor("message") ? "message-error" : undefined}
             />
@@ -157,7 +157,7 @@ export default function ContactForm({ email }: ContactFormProps) {
           </div>
 
           {status === "error" && (
-            <p className="mt-5 leading-relaxed text-text" role="status" aria-live="polite">
+            <p className="mt-3 text-sm leading-relaxed text-text" role="status" aria-live="polite">
               Something went wrong. Please try again or email me directly at{" "}
               <a
                 className="text-primary underline underline-offset-4 transition-colors hover:text-text focus-visible:text-text"
@@ -170,7 +170,7 @@ export default function ContactForm({ email }: ContactFormProps) {
           )}
 
           <button
-            className="mt-6 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-surface shadow-sm transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-sm"
+            className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-surface shadow-sm transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-sm"
             type="submit"
             disabled={status === "submitting"}
           >
