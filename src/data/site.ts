@@ -20,6 +20,33 @@ export interface Service {
   description: string;
 }
 
+export interface Experience {
+  role: string;
+  dates: string;
+  summary: string;
+  bullets: string[];
+}
+
+export interface EducationEntry {
+  name: string;
+}
+
+export interface Education {
+  title: string;
+  entries: EducationEntry[];
+}
+
+export interface Approach {
+  title: string;
+  subtitle: string;
+  points: string[];
+}
+
+export interface ToolGroup {
+  title: string;
+  tools: string[];
+}
+
 export const contact: Contact = {
   email: "stephencator1@gmail.com",
   whatsappDisplay: "+63 993 016 6288",
@@ -83,5 +110,138 @@ export const services: Service[] = [
     title: "Video & Photo Editing",
     description:
       "Editing short-form videos and photos, with attention to clarity, pacing, presentation, and visual consistency.",
+  },
+];
+
+export const experience: Experience = {
+  role: "Virtual Assistant – Appointment Setter & Engagement",
+  dates: "January 29, 2024 – Present",
+  summary: "Handled work for 11 clients in total.",
+  bullets: [
+    "Engaged target audiences through social media platforms.",
+    "Managed incoming direct messages and responded to inquiries.",
+    "Built conversations with potential leads and supported lead qualification.",
+    "Scheduled appointments and made bookings based on client requirements.",
+    "Maintained timely and professional communication.",
+  ],
+};
+
+export const education: Education = {
+  title: "Education",
+  entries: [{ name: "Senior High School Graduate" }],
+};
+
+export const approach: Approach = {
+  title: "Professional approach",
+  subtitle: "Reliable and detail-oriented.",
+  points: [
+    "Adaptable to new tools, workflows, and tasks.",
+    "Committed to continuous learning and quality results.",
+  ],
+};
+
+export const coreSkills: string[] = [
+  "Communication",
+  "Organization",
+  "Problem-solving",
+  "Time Management",
+  "Adaptability",
+  "Attention to Detail",
+  "Appointment Setting",
+  "Lead Engagement",
+  "Content Creation",
+  "Graphic Design",
+  "Video Editing",
+  "Research",
+];
+
+export const strengths: string[] = [
+  "Reliable",
+  "Detail-oriented",
+  "Client Communication",
+  "Continuous Learning",
+  "Quality-focused",
+  "Flexible",
+];
+
+export const toolGroups: ToolGroup[] = [
+  {
+    title: "Administrative Support",
+    tools: [
+      "Gmail",
+      "Microsoft Outlook",
+      "Google Calendar",
+      "Calendly",
+      "Google Docs",
+      "Google Sheets",
+      "Microsoft Word",
+      "Microsoft Excel",
+      "Google Drive",
+      "Dropbox",
+      "Zoom",
+      "Trello",
+      "Notion",
+      "Asana",
+      "WhatsApp",
+      "Discord",
+      "Microsoft Teams",
+    ],
+  },
+  {
+    title: "Customer Service",
+    tools: [
+      "Amazon",
+      "Gmail",
+      "Microsoft Outlook",
+      "WhatsApp",
+      "Meta Business Suite",
+      "Discord",
+      "Zoom",
+      "Trello",
+    ],
+  },
+  {
+    title: "Research & Lead Generation",
+    tools: [
+      "Google Chrome",
+      "Google Search",
+      "Google Trends",
+      "Google Maps",
+      "Google Sheets",
+      "LinkedIn",
+      "Facebook",
+      "Instagram",
+      "TikTok",
+      "Amazon",
+      "Pinterest",
+      "Google Drive",
+      "ChatGPT",
+      "Claude",
+      "Gemini",
+      "Meta Business Suite",
+      "Similarweb",
+      "Google Analytics",
+      "Grok",
+    ],
+  },
+  {
+    title: "Creative & Digital Services",
+    tools: [
+      "Canva",
+      "Adobe Photoshop",
+      "Picsart",
+      "CapCut",
+      "Alight Motion",
+      "Adobe Lightroom",
+      "Lightroom Classic",
+      "Snapseed",
+      "ChatGPT",
+      "Gemini",
+      "Google Flow",
+      "Claude",
+      "Microsoft PowerPoint",
+      "Grammarly",
+      "Grok",
+    ],
   },
 ];

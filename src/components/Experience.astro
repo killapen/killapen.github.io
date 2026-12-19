@@ -1,0 +1,60 @@
+---
+import { approach, education, experience } from "../data/site";
+---
+
+<section id="experience" class="scroll-mt-20 border-t border-border">
+  <div class="container-wide py-16 md:py-24">
+    <p class="text-sm font-bold uppercase tracking-widest text-primary" data-reveal>Professional background</p>
+    <h2 class="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight text-text md:text-4xl" data-reveal style="--reveal-delay: 80ms;">
+      Experience that supports real work.
+    </h2>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-8">
+      <article
+        class="rounded-2xl border border-border bg-surface p-6 shadow-sm transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:border-primary/30 hover:shadow-md lg:col-span-2 xl:p-8"
+        data-reveal
+      >
+        <h3 class="font-heading text-2xl font-semibold text-text">{experience.role}</h3>
+        <p class="mt-2 text-sm font-semibold uppercase tracking-widest text-primary">{experience.dates}</p>
+        <p class="mt-4 leading-relaxed text-muted">{experience.summary}</p>
+        <ul class="mt-6 space-y-3 leading-relaxed text-muted">
+          {experience.bullets.map((bullet) => (
+            <li class="flex gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <div class="grid gap-6 content-start">
+        <article
+          class="rounded-2xl border border-border bg-surface p-6 shadow-sm transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:border-primary/30 hover:shadow-md xl:p-8"
+          data-reveal
+          style="--reveal-delay: 80ms;"
+        >
+          <h3 class="font-heading text-2xl font-semibold text-text">{education.title}</h3>
+          <ul class="mt-4 space-y-2 leading-relaxed text-muted">
+            {education.entries.map((entry) => (
+              <li>{entry.name}</li>
+            ))}
+          </ul>
+        </article>
+
+        <article
+          class="rounded-2xl border border-border bg-surface p-6 shadow-sm transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:border-primary/30 hover:shadow-md xl:p-8"
+          data-reveal
+          style="--reveal-delay: 160ms;"
+        >
+          <h3 class="font-heading text-2xl font-semibold text-text">{approach.title}</h3>
+          <p class="mt-2 font-medium text-muted">{approach.subtitle}</p>
+          <ul class="mt-4 space-y-2 leading-relaxed text-muted">
+            {approach.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
