@@ -1,0 +1,86 @@
+---
+import { contact } from "../data/site";
+
+const emailHref = `mailto:${contact.email}`;
+---
+
+<section id="contact" class="scroll-mt-20 border-t border-border">
+  <div class="container-wide py-16 md:py-24">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-reveal>
+        <p class="text-sm font-bold uppercase tracking-widest text-primary">Let's work together</p>
+        <h2 class="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight text-text md:text-4xl">
+          Have a task in mind?
+        </h2>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          I'm ready to support your business with dedication, consistency, and a willingness to learn. Let's build
+          something great together.
+        </p>
+        <a
+          href={emailHref}
+          class="mt-10 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-surface shadow-sm transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:px-10 xl:py-4 xl:text-base"
+        >
+          Email me
+        </a>
+      </div>
+
+      <div
+        class="rounded-2xl border border-border bg-surface p-6 shadow-sm transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:border-primary/30 hover:shadow-md xl:p-8"
+        data-reveal
+        style="--reveal-delay: 80ms;"
+      >
+        <h3 class="font-heading text-2xl font-semibold text-text">Get in touch</h3>
+        <ul class="mt-6 divide-y divide-border">
+          <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+            <span class="text-xs font-semibold uppercase tracking-widest text-primary">Email</span>
+            <a
+              class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+              href={emailHref}
+            >
+              {contact.email}
+            </a>
+          </li>
+          <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+            <span class="text-xs font-semibold uppercase tracking-widest text-primary">WhatsApp</span>
+            <a
+              class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {contact.whatsappDisplay}
+            </a>
+          </li>
+          <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+            <span class="text-xs font-semibold uppercase tracking-widest text-primary">Instagram</span>
+            <a
+              class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {contact.instagramHandle}
+            </a>
+          </li>
+          {contact.facebookUrl && (
+            <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+              <span class="text-xs font-semibold uppercase tracking-widest text-primary">Facebook</span>
+              <a
+                class="w-fit text-text transition-colors hover:text-primary focus-visible:text-primary"
+                href={contact.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {contact.facebookName}
+              </a>
+            </li>
+          )}
+          <li class="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+            <span class="text-xs font-semibold uppercase tracking-widest text-primary">Location</span>
+            <span class="text-text">{contact.location}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
