@@ -1,22 +1,30 @@
 ---
+import { aboutParagraphs, aboutStats } from "../data/site";
 ---
 
 <section id="about" class="scroll-mt-20 border-t border-border">
   <div class="mx-auto max-w-5xl px-6 py-16 md:py-24">
-    <p class="text-sm font-bold uppercase tracking-widest text-primary">About</p>
-    <h2 class="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight text-text md:text-4xl">
-      Dependable support, thoughtful execution.
-    </h2>
-    <div class="mt-8 max-w-3xl space-y-6 text-lg leading-relaxed text-muted">
-      <p>
-        I'm Stephen, a virtual assistant and digital creative who helps small businesses and busy professionals keep
-        their day-to-day work running smoothly. From inbox and calendar management to social media and customer
-        conversations, I take care of the details so you can focus on growth.
-      </p>
-      <p>
-        I value clear communication, reliable follow-through, and quality work delivered on time. Whether you need
-        ongoing support or help with a single project, I adapt to your tools and your workflow.
-      </p>
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-primary">A little about me</p>
+        <h2 class="mt-4 font-heading text-3xl font-semibold leading-tight text-text md:text-4xl">
+          Helping your business run smoother.
+        </h2>
+        <div class="mt-8 max-w-2xl space-y-6 text-lg leading-relaxed text-muted">
+          {aboutParagraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid gap-6 content-start">
+        {aboutStats.map((stat) => (
+          <div class="rounded-2xl border border-border bg-surface p-6 shadow-sm">
+            <p class="font-heading text-3xl font-semibold text-primary">{stat.value}</p>
+            <p class="mt-3 leading-relaxed text-muted">{stat.text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>

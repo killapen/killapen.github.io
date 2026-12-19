@@ -1,21 +1,27 @@
 ---
+import { contact } from "../data/site";
+
 const year = new Date().getFullYear();
 
 const links = [
-  { href: "mailto:hello@stephencator.com", label: "Email", external: false },
-  { href: "https://www.linkedin.com/in/stephencator", label: "LinkedIn", external: true },
-  { href: "https://github.com/stephencator", label: "GitHub", external: true },
-];
+  { href: `mailto:${contact.email}`, label: "Email", external: false },
+  { href: contact.whatsappUrl, label: "WhatsApp", external: true },
+  { href: contact.instagramUrl, label: "Instagram", external: true },
+  { href: contact.facebookUrl, label: "Facebook", external: true },
+].filter((link) => link.href.length > 0);
 ---
 
 <footer class="border-t border-border">
-  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted md:flex-row">
-    <p>&copy; {year} Stephen Cator. All rights reserved.</p>
-    <ul class="flex items-center gap-6">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 md:flex-row md:items-end">
+    <div class="text-center md:text-left">
+      <p class="text-sm text-muted">&copy; {year} Stephen Cator. All rights reserved.</p>
+      <p class="mt-2 text-sm text-muted">Virtual Assistant · Digital Support · Creative Services</p>
+    </div>
+    <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
       {links.map((link) => (
         <li>
           <a
-            class="transition-colors hover:text-primary"
+            class="text-muted transition-colors hover:text-primary"
             href={link.href}
             target={link.external ? "_blank" : undefined}
             rel={link.external ? "noopener noreferrer" : undefined}
